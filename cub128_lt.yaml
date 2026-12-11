@@ -1,0 +1,103 @@
+
+ablation:
+  ablation: full
+
+dataset:
+  data_path: /root/autodl-tmp/MPC_HOSE/data/CUB-Order-Family-HLT-128
+  save_dir: ""
+  exp_mode: open_lt_cil
+  use_mixed_protocol: 1
+  num_unknown: 8
+  num_incremental_base: 9
+  num_incremental_tasks: 5
+  n_fully_unknown_coarse: 4
+
+model:
+  arch: resnet18
+  img_size: 128
+  pretrained: 1
+  classifier_scale_init: 16.0
+
+runtime:
+  device: cuda:0
+  batch_size: 512
+  eval_batch_size: 1024
+  num_workers: 8
+  prefetch_factor: 6
+  amp: 1
+  amp_dtype: bf16
+  torch_compile: 0
+  cudnn_benchmark: 0
+  fast_aug: 1
+  channels_last: 1
+  deterministic: 1
+  seed: 42
+
+schedule:
+  phase_a_epochs: 500
+  phase_b_epochs: 500
+  patience_a: 100
+  patience_b: 200
+  val_every_a: 5
+  warmup_epochs: 5
+  phase_alr_min: 0.008
+  phase_blr_min: 0.008
+
+optim:
+  lr: 0.01
+  head_lr_mult: 5.0
+  momentum: 0.9
+  weight_decay: 0.0005
+  grad_clip: 5.0
+  coarse_loss_w: 1.0
+  tau: 0.3
+  lambda_boundary: 0.1
+  boundary_margin: 0.6
+  proto_infonce_normalize_scale: 1
+
+replay:
+  buffer_per_class: 200
+  replay_ratio: 0.8
+
+banks:
+  max_sat: 12
+  star_ema_momentum: 0.97
+  star_min_count: 3
+  sat_min_assign: 1
+  cluster_eps: 0.4
+  min_cluster_size: 10
+  sat_decay: 0.97
+  sat_refresh_every: 20
+  sat_head_ratio: 0.33
+  sat_tail_ratio: 0.33
+  sat_head_budget: 2
+  sat_medium_budget: null
+  boundary_ema_momentum: 0.999
+
+openset:
+  proto_energy_T: 0.3
+  band_split: "0.33,0.66"
+  consist_T: 0.5
+  knn_k_list: "5,10,20"
+  knn_batch_size: 4096
+  knn_threshold_alpha: 0.05
+  knn_max_per_class: 100
+  knn_max_total: 20000
+  evt_u_quantile: 0.90
+  dist_gate_sign: -1
+  class_gate_sign: -1
+  dist_gate_strength: 0.69
+  low_pct: 30
+  high_pct: 11
+  task_hmoe_params:
+    T0: [1, 1, 2.03, 6.0, 5.5]
+    T1: [-1, -1, 0.89, 30.0, 18.5]
+    T2: [-1, -1, 0.58, 16.5, 5.0]
+    T3: [-1, -1, 0.82, 30.0, 23.0]
+    T4: [-1, -1, 0.8, 30.0, 10.0]
+    T5: [-1, -1, 0.69, 30.0, 8.0]
+
+ms_knn:
+  ms_knn_scales: "1.0,0.85,1.15"
+  ms_knn_hflip: 1
+  ms_knn_k: 20
