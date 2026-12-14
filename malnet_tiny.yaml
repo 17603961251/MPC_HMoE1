@@ -34,10 +34,10 @@ runtime:
   seed: 42
 
 schedule:
-  phase_a_epochs: 500
-  phase_b_epochs: 500
-  patience_a: 200
-  patience_b: 40
+  phase_a_epochs: 200
+  phase_b_epochs: 200
+  patience_a: 50
+  patience_b: 50
   val_every_a: 5
   warmup_epochs: 5
   phase_alr_min: 0.00008
